@@ -1,0 +1,272 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: easyServices\n"
+"POT-Creation-Date: 2025-10-13 08:30+0300\n"
+"PO-Revision-Date: 2025-10-13 19:39+0300\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.7\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: esc_html__;esc_html_e\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: inc/class-easyservices-cpt.php:39 inc/class-easyservices-cpt.php:41
+msgid "Services"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:40
+msgid "Service"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:42
+msgid "All Services"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:43 inc/class-easyservices-cpt.php:68
+msgid "Add New"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:44
+msgid "Add New Service"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:45
+msgid "Edit Service"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:46
+msgid "New Service"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:47
+msgid "View Service"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:48
+msgid "Search Services"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:49
+msgid "No services found"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:50
+msgid "No services found in Trash"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:64 inc/class-easyservices-cpt.php:66
+msgid "Experts"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:65 inc/class-easyservices-cpt.php:170
+msgid "Expert"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:67
+msgid "All Experts"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:69
+msgid "Add New Expert"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:70
+msgid "Edit Expert"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:71
+msgid "New Expert"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:72
+msgid "View Expert"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:73
+msgid "Search Experts"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:74
+msgid "No experts found"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:75
+msgid "No experts found in Trash"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:89 inc/class-easyservices-cpt.php:99
+msgid "Locations"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:90
+msgid "Location"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:91
+msgid "Search Locations"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:92
+msgid "All Locations"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:93
+msgid "Parent Location"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:94
+msgid "Parent Location:"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:95
+msgid "Edit Location"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:96
+msgid "Update Location"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:97
+msgid "Add New Location"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:98
+msgid "New Location Name"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:110 inc/class-easyservices-cpt.php:120
+msgid "Services Types"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:111
+msgid "Services Type"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:112
+msgid "Search Serices Type"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:113
+msgid "All Services Types"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:114
+msgid "Parent Services Type"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:115
+msgid "Parent Services Type:"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:116
+msgid "Edit Services Type"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:117
+msgid "Update Services Type"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:118
+msgid "Add New Services Type"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:119
+msgid "New Services Type Name"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:133
+msgid "Services Settings"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:149
+msgid "Price"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:152
+msgid "Period"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:155
+msgid "Type"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:157 templates/parts/filter.php:110
+msgid "Select Type"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:158 templates/parts/filter.php:111
+msgid "On Line"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:159 templates/parts/filter.php:112
+msgid "Off Line"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:160 templates/parts/filter.php:113
+msgid "Not Available"
+msgstr ""
+
+#: inc/class-easyservices-cpt.php:172 templates/parts/filter.php:118
+msgid "Select Expert"
+msgstr ""
+
+#: templates/archive-experts.php:21 templates/parts/content.php:62
+msgid "Learn more..."
+msgstr ""
+
+#: templates/archive-experts.php:29
+msgid "No Experts"
+msgstr ""
+
+#: templates/archive-services.php:86
+msgid "No Services found."
+msgstr ""
+
+#: templates/parts/content.php:27
+msgid "Location:"
+msgstr ""
+
+#: templates/parts/content.php:33
+msgid "Type:"
+msgstr ""
+
+#: templates/parts/content.php:39
+msgid "Price:"
+msgstr ""
+
+#: templates/parts/content.php:45
+msgid "Period:"
+msgstr ""
+
+#: templates/parts/content.php:53
+msgid "Expert:"
+msgstr ""
+
+#: templates/parts/filter.php:26
+msgid "Select Location"
+msgstr ""
+
+#: templates/parts/filter.php:66
+msgid "Select Services Type"
+msgstr ""
+
+#: templates/single-expert.php:25
+msgid "Back to Experts"
+msgstr ""
+
+#: templates/single-expert.php:32
+msgid "No experts found."
+msgstr ""
+
+#: templates/single-service.php:70
+msgid "Back to Services"
+msgstr ""
+
+#: templates/single-service.php:77
+msgid "No services found."
+msgstr ""

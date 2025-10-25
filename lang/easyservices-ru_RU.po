@@ -1,0 +1,300 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easyservices\n"
+"POT-Creation-Date: 2025-10-13 19:51+0300\n"
+"PO-Revision-Date: 2025-10-13 19:51+0300\n"
+"Last-Translator: Aleksei Sukhoverkhov\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.7\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __;_e;esc_html__;esc_html_e;_n;_x;_ex;esc_attr__\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: inc/class-easyservices-cpt.php:39 inc/class-easyservices-cpt.php:41
+msgid "Services"
+msgstr "Услуги"
+
+#: inc/class-easyservices-cpt.php:40
+msgid "Service"
+msgstr "Услуга"
+
+#: inc/class-easyservices-cpt.php:42
+msgid "All Services"
+msgstr "Все услуги"
+
+#: inc/class-easyservices-cpt.php:43 inc/class-easyservices-cpt.php:68
+msgid "Add New"
+msgstr "Добавить новую"
+
+#: inc/class-easyservices-cpt.php:44
+msgid "Add New Service"
+msgstr "Добавить новую услугу"
+
+#: inc/class-easyservices-cpt.php:45
+msgid "Edit Service"
+msgstr "Редактировать услугу"
+
+#: inc/class-easyservices-cpt.php:46
+msgid "New Service"
+msgstr "Новая услуга"
+
+#: inc/class-easyservices-cpt.php:47
+msgid "View Service"
+msgstr "Смотреть услугу"
+
+#: inc/class-easyservices-cpt.php:48
+msgid "Search Services"
+msgstr "Искать услуги"
+
+#: inc/class-easyservices-cpt.php:49
+msgid "No services found"
+msgstr "Услуги не найдены"
+
+#: inc/class-easyservices-cpt.php:50
+msgid "No services found in Trash"
+msgstr "Услуги не найдены в Корзине"
+
+#: inc/class-easyservices-cpt.php:64 inc/class-easyservices-cpt.php:66
+msgid "Experts"
+msgstr "Эксперты"
+
+#: inc/class-easyservices-cpt.php:65 inc/class-easyservices-cpt.php:170
+msgid "Expert"
+msgstr "Эксперт"
+
+#: inc/class-easyservices-cpt.php:67
+msgid "All Experts"
+msgstr "Все эксперты"
+
+#: inc/class-easyservices-cpt.php:69
+msgid "Add New Expert"
+msgstr "Добавить нового эксперта"
+
+#: inc/class-easyservices-cpt.php:70
+msgid "Edit Expert"
+msgstr "Редактировать эксперта"
+
+#: inc/class-easyservices-cpt.php:71
+msgid "New Expert"
+msgstr "Новый эксперт"
+
+#: inc/class-easyservices-cpt.php:72
+msgid "View Expert"
+msgstr "Смотреть эксперта"
+
+#: inc/class-easyservices-cpt.php:73
+msgid "Search Experts"
+msgstr "Искать эксперта"
+
+#: inc/class-easyservices-cpt.php:74
+msgid "No experts found"
+msgstr "Эксперты не найдены"
+
+#: inc/class-easyservices-cpt.php:75
+msgid "No experts found in Trash"
+msgstr "Эксперты не найдены в Корзине"
+
+#: inc/class-easyservices-cpt.php:89 inc/class-easyservices-cpt.php:99
+msgid "Locations"
+msgstr "Локации"
+
+#: inc/class-easyservices-cpt.php:90
+msgid "Location"
+msgstr "Локация"
+
+#: inc/class-easyservices-cpt.php:91
+msgid "Search Locations"
+msgstr "Искать локации"
+
+#: inc/class-easyservices-cpt.php:92
+msgid "All Locations"
+msgstr "Все локации"
+
+#: inc/class-easyservices-cpt.php:93
+msgid "Parent Location"
+msgstr "Родительская локация"
+
+#: inc/class-easyservices-cpt.php:94
+msgid "Parent Location:"
+msgstr "Родительская локация:"
+
+#: inc/class-easyservices-cpt.php:95
+msgid "Edit Location"
+msgstr "Редактировать локацию"
+
+#: inc/class-easyservices-cpt.php:96
+msgid "Update Location"
+msgstr "Обновить локацию"
+
+#: inc/class-easyservices-cpt.php:97
+msgid "Add New Location"
+msgstr "Добавить новую локацию"
+
+#: inc/class-easyservices-cpt.php:98
+msgid "New Location Name"
+msgstr "Название новой локации"
+
+#: inc/class-easyservices-cpt.php:110 inc/class-easyservices-cpt.php:120
+msgid "Services Types"
+msgstr "Вид услуг"
+
+#: inc/class-easyservices-cpt.php:111
+msgid "Services Type"
+msgstr "Вид услуг"
+
+#: inc/class-easyservices-cpt.php:112
+msgid "Search Serices Type"
+msgstr "Искать вид услуги"
+
+#: inc/class-easyservices-cpt.php:113
+msgid "All Services Types"
+msgstr "Все виды услуг"
+
+#: inc/class-easyservices-cpt.php:114
+msgid "Parent Services Type"
+msgstr "Родительский вид услуг"
+
+#: inc/class-easyservices-cpt.php:115
+msgid "Parent Services Type:"
+msgstr "Родительский вид услуг:"
+
+#: inc/class-easyservices-cpt.php:116
+msgid "Edit Services Type"
+msgstr "Редактировать вид услуг"
+
+#: inc/class-easyservices-cpt.php:117
+msgid "Update Services Type"
+msgstr "Редактировать вид услуг"
+
+#: inc/class-easyservices-cpt.php:118
+msgid "Add New Services Type"
+msgstr "Добавить новый вид услуг"
+
+#: inc/class-easyservices-cpt.php:119
+msgid "New Services Type Name"
+msgstr "Название нового вида услуг"
+
+#: inc/class-easyservices-cpt.php:133
+msgid "Services Settings"
+msgstr "Настройка услуг"
+
+#: inc/class-easyservices-cpt.php:149
+msgid "Price"
+msgstr "Цена"
+
+#: inc/class-easyservices-cpt.php:152
+msgid "Period"
+msgstr "Период"
+
+#: inc/class-easyservices-cpt.php:155
+msgid "Type"
+msgstr "Тип"
+
+#: inc/class-easyservices-cpt.php:157 inc/class-easyservices-shortcodes.php:115
+#: templates/parts/filter.php:110
+msgid "Select Type"
+msgstr "Выберите тип"
+
+#: inc/class-easyservices-cpt.php:158 inc/class-easyservices-shortcodes.php:117
+#: templates/parts/filter.php:111
+msgid "On Line"
+msgstr "Онлайн"
+
+#: inc/class-easyservices-cpt.php:159 inc/class-easyservices-shortcodes.php:118
+#: templates/parts/filter.php:112
+msgid "Off Line"
+msgstr "Офлайн"
+
+#: inc/class-easyservices-cpt.php:160 inc/class-easyservices-shortcodes.php:119
+#: templates/parts/filter.php:113
+msgid "Not Available"
+msgstr "Не доступно"
+
+#: inc/class-easyservices-cpt.php:172 inc/class-easyservices-shortcodes.php:135
+#: templates/parts/filter.php:118
+msgid "Select Expert"
+msgstr "Выберите эксперта"
+
+#: inc/class-easyservices-shortcodes.php:48 templates/parts/filter.php:26
+msgid "Select Location"
+msgstr "Выбрать локацию"
+
+#: inc/class-easyservices-shortcodes.php:82
+msgid "Select Service Type"
+msgstr "Выберите вид услуг"
+
+#: inc/class-easyservices-shortcodes.php:109 templates/parts/filter.php:104
+msgid "Max Price"
+msgstr "Максимальная цена"
+
+#: inc/class-easyservices-shortcodes.php:146 templates/parts/filter.php:135
+msgid "Filter"
+msgstr "Фильтр"
+
+#: inc/class-easyservices-shortcodes.php:239 templates/archive-services.php:86
+msgid "No Services found."
+msgstr "Услуги не найдены."
+
+#: templates/archive-experts.php:21 templates/parts/content.php:62
+msgid "Learn more..."
+msgstr "Подробно..."
+
+#: templates/archive-experts.php:29
+msgid "No Experts"
+msgstr "Нет экспертов"
+
+#: templates/parts/content.php:27
+msgid "Location:"
+msgstr "Локация:"
+
+#: templates/parts/content.php:33
+msgid "Type:"
+msgstr "Тип:"
+
+#: templates/parts/content.php:39
+msgid "Price:"
+msgstr "Цена:"
+
+#: templates/parts/content.php:45
+msgid "Period:"
+msgstr "Период:"
+
+#: templates/parts/content.php:53
+msgid "Expert:"
+msgstr "Эксперт:"
+
+#: templates/parts/filter.php:66
+msgid "Select Services Type"
+msgstr "Выберите вид услуг"
+
+#: templates/single-expert.php:25
+msgid "Back to Experts"
+msgstr "Назад к списку экспертов"
+
+#: templates/single-expert.php:32
+msgid "No experts found."
+msgstr "Эксперты не найдены."
+
+#: templates/single-service.php:70
+msgid "Back to Services"
+msgstr "Назад в каталог услуг"
+
+#: templates/single-service.php:77
+msgid "No services found."
+msgstr "Услуги не найдены."
+
+#~ msgid "No Services"
+#~ msgstr "Нет услуг"
+
+#~ msgid "Service Gallery"
+#~ msgstr "Галерея услуги"
+
+#~ msgid "Select Images"
+#~ msgstr "Выберите изображение"
+
+#~ msgid "Clear"
+#~ msgstr "Очистить"

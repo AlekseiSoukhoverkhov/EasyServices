@@ -1,0 +1,15 @@
+.easyservices-gallery-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.easyservices-gallery-item {
+    width: calc(33.33% - 4px);
+}
+
+.easyservices-gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
