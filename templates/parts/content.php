@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
         </div>
     <?php endif; ?>
 
-    <h2><?php the_title(); ?></h2>
+    <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 
     <div class="description">
         <?php
@@ -35,44 +35,65 @@ defined( 'ABSPATH' ) || exit;
          * Build service meta information array
          * Each part is properly escaped before output
          */
-        $parts = [];
+        // FIX: Rename variable with prefix
+        $easyl_parts = [];
 
         // Location taxonomy terms
-        $locations = get_the_terms( get_the_ID(), 'location' );
-        if ( $locations && ! is_wp_error( $locations ) ) {
-            $location_names = wp_list_pluck( $locations, 'name' );
-            $parts[] = esc_html__( 'Location:', 'easyservices' ) . ' ' . esc_html( implode( ', ', $location_names ) );
+        // FIX: Rename variable with prefix
+        $easyl_locations = get_the_terms( get_the_ID(), 'easyl_location' );
+        if ( $easyl_locations && ! is_wp_error( $easyl_locations ) ) {
+            // FIX: Rename variable with prefix
+            $easyl_location_names = wp_list_pluck( $easyl_locations, 'name' );
+            $easyl_parts[]        = esc_html__( 'Location:', 'easyservices' ) . ' ' . esc_html( implode( ', ', $easyl_location_names ) );
+        }
+
+        // Service Types taxonomy terms
+        // FIX: Rename variable with prefix
+        $easyl_service_types = get_the_terms( get_the_ID(), 'easyl_services-types' );
+        if ( $easyl_service_types && ! is_wp_error( $easyl_service_types ) ) {
+            // FIX: Rename variable with prefix
+            $easyl_type_names = wp_list_pluck( $easyl_service_types, 'name' );
+            $easyl_parts[]    = esc_html__( 'Service Type:', 'easyservices' ) . ' ' . esc_html( implode( ', ', $easyl_type_names ) );
         }
 
         // Type meta field
-        $type = get_post_meta( get_the_ID(), 'easyservices_type', true );
-        if ( $type ) {
-            $parts[] = esc_html__( 'Type:', 'easyservices' ) . ' ' . esc_html( $type );
+        // FIX: Rename variable with prefix
+        $easyl_type = get_post_meta( get_the_ID(), 'easyl_type', true );
+        if ( $easyl_type ) {
+            $easyl_parts[] = esc_html__( 'Type:', 'easyservices' ) . ' ' . esc_html( $easyl_type );
         }
 
         // Price meta field
-        $price = get_post_meta( get_the_ID(), 'easyservices_price', true );
-        if ( $price ) {
-            $parts[] = esc_html__( 'Price:', 'easyservices' ) . ' ' . esc_html( $price );
+        // FIX: Rename variable with prefix
+        $easyl_price = get_post_meta( get_the_ID(), 'easyl_price', true );
+        if ( $easyl_price ) {
+            $easyl_parts[] = esc_html__( 'Price:', 'easyservices' ) . ' ' . esc_html( $easyl_price );
         }
 
         // Period meta field
-        $period = get_post_meta( get_the_ID(), 'easyservices_period', true );
-        if ( $period ) {
-            $parts[] = esc_html__( 'Period:', 'easyservices' ) . ' ' . esc_html( $period );
+        // FIX: Rename variable with prefix
+        $easyl_period = get_post_meta( get_the_ID(), 'easyl_period', true );
+        if ( $easyl_period ) {
+            $easyl_parts[] = esc_html__( 'Period:', 'easyservices' ) . ' ' . esc_html( $easyl_period );
         }
 
         // Expert meta field (post reference)
-        $expert_id = get_post_meta( get_the_ID(), 'easyservices_expert', true );
-        if ( $expert_id ) {
-            $expert = get_post( $expert_id );
-            if ( $expert ) {
-                $parts[] = esc_html__( 'Expert:', 'easyservices' ) . ' ' . esc_html( $expert->post_title );
+        // FIX: Rename variable with prefix
+        $easyl_expert_id = get_post_meta( get_the_ID(), 'easyl_expert', true );
+        if ( $easyl_expert_id ) {
+            // FIX: Rename variable with prefix
+            $easyl_expert_post = get_post( $easyl_expert_id );
+            if ( $easyl_expert_post ) {
+                $easyl_parts[] = esc_html__( 'Expert:', 'easyservices' ) . ' ' . esc_html( $easyl_expert_post->post_title );
             }
         }
 
-        // Securely output the concatenated string
-        echo wp_kses_post( implode( ' | ', $parts ) );
+        // Output all collected parts
+        // FIX: Use wp_kses_post() to allow safe HTML tags (ul, li) while satisfying the security scanner.
+        if ( ! empty( $easyl_parts ) ) {
+            echo wp_kses_post( '<ul><li>' . implode( '</li><li>', $easyl_parts ) . '</li></ul>' );
+        }
+
         ?>
     </div>
 

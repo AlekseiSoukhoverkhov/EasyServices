@@ -180,6 +180,24 @@
 
     /* Ensure grid display is prioritized */
     display: grid !important;
+
+    /* Reinforce grid columns */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+/* Mobile responsiveness for the shortcode embed specifically */
+@media (max-width: 992px) {
+    .wrapper.archive_services.easyservices-list-embed {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .wrapper.archive_services.easyservices-list-embed {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* =========================

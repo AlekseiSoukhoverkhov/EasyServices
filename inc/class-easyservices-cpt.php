@@ -1,4 +1,6 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 if ( ! class_exists( 'EasyServicesCpt' ) ) {
 
     class EasyServicesCpt {
@@ -24,57 +26,45 @@ if ( ! class_exists( 'EasyServicesCpt' ) ) {
         }
 
         /**
-         * Register Custom Post Types
+         * Register Custom Post Types (easyl_services, easyl_experts)
          */
         public function custom_post_type() {
             // Services CPT
-            register_post_type( 'services', [
+            register_post_type( 'easyl_services', [
+                'label'        => esc_html__( 'Services', 'easyservices' ),
                 'public'       => true,
                 'show_in_menu' => true,
                 'menu_position'=> 5,
                 'menu_icon'    => 'dashicons-hammer',
                 'has_archive'  => true,
                 'rewrite'      => [ 'slug' => 'services' ],
+                'supports'     => ['title', 'editor', 'thumbnail', 'excerpt'],
                 'labels'       => [
-                    'name'               => esc_html__( 'Services', 'easyservices' ),
-                    'singular_name'      => esc_html__( 'Service', 'easyservices' ),
-                    'menu_name'          => esc_html__( 'Services', 'easyservices' ),
-                    'all_items'          => esc_html__( 'All Services', 'easyservices' ),
-                    'add_new'            => esc_html__( 'Add New', 'easyservices' ),
-                    'add_new_item'       => esc_html__( 'Add New Service', 'easyservices' ),
-                    'edit_item'          => esc_html__( 'Edit Service', 'easyservices' ),
-                    'new_item'           => esc_html__( 'New Service', 'easyservices' ),
-                    'view_item'          => esc_html__( 'View Service', 'easyservices' ),
-                    'search_items'       => esc_html__( 'Search Services', 'easyservices' ),
-                    'not_found'          => esc_html__( 'No services found', 'easyservices' ),
-                    'not_found_in_trash' => esc_html__( 'No services found in Trash', 'easyservices' ),
+                    'name'          => esc_html__( 'Services', 'easyservices' ),
+                    'singular_name' => esc_html__( 'Service', 'easyservices' ),
+                    'add_new_item'  => esc_html__( 'Add New Service', 'easyservices' ),
+                    'edit_item'     => esc_html__( 'Edit Service', 'easyservices' ),
+                    'all_items'     => esc_html__( 'All Services', 'easyservices' ),
                 ],
-                'supports' => [ 'title', 'editor', 'thumbnail' ],
             ] );
 
             // Experts CPT
-            register_post_type( 'experts', [
+            register_post_type( 'easyl_experts', [
+                'label'        => esc_html__( 'Experts', 'easyservices' ),
                 'public'       => true,
                 'show_in_menu' => true,
                 'menu_position'=> 6,
-                'menu_icon'    => 'dashicons-businessperson',
+                'menu_icon'    => 'dashicons-groups',
                 'has_archive'  => true,
                 'rewrite'      => [ 'slug' => 'experts' ],
+                'supports'     => ['title', 'editor', 'thumbnail', 'excerpt'],
                 'labels'       => [
-                    'name'               => esc_html__( 'Experts', 'easyservices' ),
-                    'singular_name'      => esc_html__( 'Expert', 'easyservices' ),
-                    'menu_name'          => esc_html__( 'Experts', 'easyservices' ),
-                    'all_items'          => esc_html__( 'All Experts', 'easyservices' ),
-                    'add_new'            => esc_html__( 'Add New', 'easyservices' ),
-                    'add_new_item'       => esc_html__( 'Add New Expert', 'easyservices' ),
-                    'edit_item'          => esc_html__( 'Edit Expert', 'easyservices' ),
-                    'new_item'           => esc_html__( 'New Expert', 'easyservices' ),
-                    'view_item'          => esc_html__( 'View Expert', 'easyservices' ),
-                    'search_items'       => esc_html__( 'Search Experts', 'easyservices' ),
-                    'not_found'          => esc_html__( 'No experts found', 'easyservices' ),
-                    'not_found_in_trash' => esc_html__( 'No experts found in Trash', 'easyservices' ),
+                    'name'          => esc_html__( 'Experts', 'easyservices' ),
+                    'singular_name' => esc_html__( 'Expert', 'easyservices' ),
+                    'add_new_item'  => esc_html__( 'Add New Expert', 'easyservices' ),
+                    'edit_item'     => esc_html__( 'Edit Expert', 'easyservices' ),
+                    'all_items'     => esc_html__( 'All Experts', 'easyservices' ),
                 ],
-                'supports' => [ 'title', 'editor', 'thumbnail' ],
             ] );
         }
 
@@ -82,136 +72,154 @@ if ( ! class_exists( 'EasyServicesCpt' ) ) {
          * Register Taxonomies
          */
         public function register_taxonomies() {
-            // Location taxonomy for Services
-            register_taxonomy( 'location', [ 'services' ], [
+
+            // Location Taxonomy (Slug: easyl_location)
+            register_taxonomy( 'easyl_location', 'easyl_services', [
+                'label'             => esc_html__( 'Locations', 'easyservices' ),
                 'hierarchical'      => true,
-                'labels'            => [
-                    'name'              => esc_html__( 'Locations', 'easyservices' ),
-                    'singular_name'     => esc_html__( 'Location', 'easyservices' ),
-                    'search_items'      => esc_html__( 'Search Locations', 'easyservices' ),
-                    'all_items'         => esc_html__( 'All Locations', 'easyservices' ),
-                    'parent_item'       => esc_html__( 'Parent Location', 'easyservices' ),
-                    'parent_item_colon' => esc_html__( 'Parent Location:', 'easyservices' ),
-                    'edit_item'         => esc_html__( 'Edit Location', 'easyservices' ),
-                    'update_item'       => esc_html__( 'Update Location', 'easyservices' ),
-                    'add_new_item'      => esc_html__( 'Add New Location', 'easyservices' ),
-                    'new_item_name'     => esc_html__( 'New Location Name', 'easyservices' ),
-                    'menu_name'         => esc_html__( 'Locations', 'easyservices' ),
-                ],
-                'show_ui'           => true,
+                'public'            => true,
                 'show_admin_column' => true,
-                'query_var'         => true,
+                'show_in_rest'      => true,
                 'rewrite'           => [ 'slug' => 'location' ],
-            ] );
-            // Services Types taxonomy for Services
-            register_taxonomy( 'services-types', [ 'services' ], [
-                'hierarchical'      => true,
                 'labels'            => [
-                    'name'              => esc_html__( 'Services Types', 'easyservices' ),
-                    'singular_name'     => esc_html__( 'Services Type', 'easyservices' ),
-                    'search_items'      => esc_html__( 'Search Serices Type', 'easyservices' ),
-                    'all_items'         => esc_html__( 'All Services Types', 'easyservices' ),
-                    'parent_item'       => esc_html__( 'Parent Services Type', 'easyservices' ),
-                    'parent_item_colon' => esc_html__( 'Parent Services Type:', 'easyservices' ),
-                    'edit_item'         => esc_html__( 'Edit Services Type', 'easyservices' ),
-                    'update_item'       => esc_html__( 'Update Services Type', 'easyservices' ),
-                    'add_new_item'      => esc_html__( 'Add New Services Type', 'easyservices' ),
-                    'new_item_name'     => esc_html__( 'New Services Type Name', 'easyservices' ),
-                    'menu_name'         => esc_html__( 'Services Types', 'easyservices' ),
+                    'name'          => esc_html__( 'Locations', 'easyservices' ),
+                    'singular_name' => esc_html__( 'Location', 'easyservices' ),
+                    'menu_name'     => esc_html__( 'Locations', 'easyservices' ),
                 ],
-                'show_ui'           => true,
+            ] );
+
+            // Services Type Taxonomy (Slug: easyl_services-types)
+            register_taxonomy( 'easyl_services-types', 'easyl_services', [
+                'label'             => esc_html__( 'Service Types', 'easyservices' ),
+                'hierarchical'      => true,
+                'public'            => true,
                 'show_admin_column' => true,
-                'query_var'         => true,
-                'rewrite'           => [ 'slug' => 'services-types' ],
+                'show_in_rest'      => true,
+                'rewrite'           => [ 'slug' => 'service-type' ],
+                'labels'            => [
+                    'name'          => esc_html__( 'Service Types', 'easyservices' ),
+                    'singular_name' => esc_html__( 'Service Type', 'easyservices' ),
+                    'menu_name'     => esc_html__( 'Service Types', 'easyservices' ),
+                ],
             ] );
         }
 
-        /***** Services Settings Metabox *****/
+        /**
+         * Adds the Services metabox.
+         */
         public function add_meta_box_services() {
             add_meta_box(
-                'easyservices_settings',
-                esc_html__( 'Services Settings', 'easyservices' ),
-                [ $this, 'metabox_services_html' ],
-                'services',
+                'easyservices_meta_box',
+                esc_html__( 'Service Details', 'easyservices' ),
+                [ $this, 'display_metabox_services' ],
+                'easyl_services',
                 'normal',
-                'default'
+                'high'
             );
         }
 
-        public function metabox_services_html( $post ) {
-            $price       = get_post_meta( $post->ID, 'easyservices_price', true );
-            $period      = get_post_meta( $post->ID, 'easyservices_period', true );
-            $type        = get_post_meta( $post->ID, 'easyservices_type', true );
-            $expert_meta = get_post_meta( $post->ID, 'easyservices_expert', true );
+        /**
+         * Displays the Services metabox fields.
+         */
+        public function display_metabox_services( $post ) {
+            // Nonce for security
+            wp_nonce_field( basename( __FILE__ ), 'easyservices_nonce' );
 
-            wp_nonce_field( 'easyservices_meta_nonce', 'easyservices_meta_nonce_field' );
+            // Fetch current meta values (using new, correct meta keys)
+            $current_price  = get_post_meta( $post->ID, 'easyl_price', true );
+            $current_period = get_post_meta( $post->ID, 'easyl_period', true );
+            $current_type   = get_post_meta( $post->ID, 'easyl_type', true );
+            $current_expert = get_post_meta( $post->ID, 'easyl_expert', true );
 
-            echo '<p><label for="easyservices_price">' . esc_html__( 'Price', 'easyservices' ) . '</label><br>
-            <input type="number" id="easyservices_price" name="easyservices_price" value="' . esc_attr( $price ) . '"></p>';
+            // Price Field
+            ?>
+            <p>
+                <label for="easyl_price"><?php esc_html_e( 'Price (Max limit for filter)', 'easyservices' ); ?>:</label>
+                <input type="number" id="easyl_price" name="easyl_price" value="<?php echo esc_attr( $current_price ); ?>" min="0" />
+            </p>
 
-            echo '<p><label for="easyservices_period">' . esc_html__( 'Period', 'easyservices' ) . '</label><br>
-            <input type="text" id="easyservices_period" name="easyservices_period" value="' . esc_attr( $period ) . '"></p>';
+            <p>
+                <label for="easyl_period"><?php esc_html_e( 'Period/Offer', 'easyservices' ); ?>:</label>
+                <input type="text" id="easyl_period" name="easyl_period" value="<?php echo esc_attr( $current_period ); ?>" />
+            </p>
 
-            echo '<p><label for="easyservices_type">' . esc_html__( 'Type', 'easyservices' ) . '</label><br>
-            <select id="easyservices_type" name="easyservices_type">
-                <option value="">' . esc_html__( 'Select Type', 'easyservices' ) . '</option>
-                <option value="On Line" ' . selected( $type, 'On Line', false ) . '>' . esc_html__( 'On Line', 'easyservices' ) . '</option>
-                <option value="Off Line" ' . selected( $type, 'Off Line', false ) . '>' . esc_html__( 'Off Line', 'easyservices' ) . '</option>
-                <option value="Not Available" ' . selected( $type, 'Not Available', false ) . '>' . esc_html__( 'Not Available', 'easyservices' ) . '</option>
-            </select></p>';
+            <p>
+                <label for="easyl_type"><?php esc_html_e( 'Type', 'easyservices' ); ?>:</label>
+                <select id="easyl_type" name="easyl_type">
+                    <option value="On Line" <?php selected( $current_type, 'On Line' ); ?>><?php echo esc_html__( 'On Line', 'easyservices' ); ?></option>
+                    <option value="Off Line" <?php selected( $current_type, 'Off Line' ); ?>><?php echo esc_html__( 'Off Line', 'easyservices' ); ?></option>
+                    <option value="Not Available" <?php selected( $current_type, 'Not Available' ); ?>><?php esc_html__( 'Not Available', 'easyservices' ); ?></option>
+                </select>
+            </p>
 
-            $experts = get_posts( [
-                'post_type'      => 'experts',
-                'posts_per_page' => -1,
-                'post_status'    => 'publish',
-            ] );
-
-            if ( $experts ) {
-                echo '<p><label for="easyservices_expert">' . esc_html__( 'Expert', 'easyservices' ) . '</label><br>
-                <select id="easyservices_expert" name="easyservices_expert">
-                <option value="">' . esc_html__( 'Select Expert', 'easyservices' ) . '</option>';
-                foreach ( $experts as $expert ) {
-                    echo '<option value="' . esc_attr( $expert->ID ) . '" ' . selected( $expert_meta, $expert->ID, false ) . '>' . esc_html( $expert->post_title ) . '</option>';
-                }
-                echo '</select></p>';
-            }
+            <p>
+                <label for="easyl_expert"><?php esc_html_e( 'Expert', 'easyservices' ); ?>:</label>
+                <?php
+                $experts = get_posts( [
+                    'post_type' => 'easyl_experts',
+                    'numberposts' => -1,
+                    'post_status' => 'publish',
+                ] );
+                ?>
+                <select id="easyl_expert" name="easyl_expert">
+                    <option value="0"><?php esc_html_e( 'Select Expert', 'easyservices' ); ?></option>
+                    <?php
+                    if ( ! empty( $experts ) ) {
+                        foreach ( $experts as $expert ) {
+                            echo '<option value="' . esc_attr( $expert->ID ) . '"' . selected( $current_expert, (int) $expert->ID, false ) . '>' . esc_html( $expert->post_title ) . '</option>';
+                        }
+                    }
+                    ?>
+                </select>
+            </p>
+            <?php
         }
 
+        /**
+         * Saves the Services metabox data.
+         */
         public function save_metabox( $post_id ) {
-            if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
-            if ( get_post_type( $post_id ) !== 'services' ) return;
-            if ( ! current_user_can( 'edit_post', $post_id ) ) return;
-
-            // FIX: We must use a 'sanitizing' function (even for a nonce) to silence the scanner.
-            // We capture the value and sanitize it, even though wp_verify_nonce is the true validator.
-            $nonce = isset( $_POST['easyservices_meta_nonce_field'] ) ? sanitize_text_field( wp_unslash( $_POST['easyservices_meta_nonce_field'] ) ) : '';
-
-            // Verify nonce
-            if ( ! $nonce || ! wp_verify_nonce( $nonce, 'easyservices_meta_nonce' ) ) {
-                return;
+            // Check nonce and capabilities
+            // FIX: Sanitize and unslash nonce before verification to satisfy security checks.
+            if ( ! isset( $_POST['easyservices_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['easyservices_nonce'] ) ), basename( __FILE__ ) ) ) {
+                return $post_id;
             }
 
-            // Price - integer value.
-            $price_value = isset($_POST['easyservices_price']) ? intval($_POST['easyservices_price']) : '';
-            update_post_meta( $post_id, 'easyservices_price', $price_value );
+            if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+                return $post_id;
+            }
+            if ( ! current_user_can( 'edit_post', $post_id ) ) {
+                return $post_id;
+            }
 
-            // Period - text field. Unslash and sanitize.
-            $period_value = isset($_POST['easyservices_period']) ? sanitize_text_field( wp_unslash($_POST['easyservices_period']) ) : '';
-            update_post_meta( $post_id, 'easyservices_period', $period_value );
+            // Only save for 'easyl_services' post type
+            if ( isset( $_POST['post_type'] ) && 'easyl_services' === $_POST['post_type'] ) {
 
-            // Type - text field (select). Unslash and sanitize.
-            $type_value = isset($_POST['easyservices_type']) ? sanitize_text_field( wp_unslash($_POST['easyservices_type']) ) : '';
-            update_post_meta( $post_id, 'easyservices_type', $type_value );
+                // Price - integer value. Use absint for guaranteed positive integer.
+                $price_value = isset( $_POST['easyl_price'] ) ? absint( $_POST['easyl_price'] ) : '';
+                update_post_meta( $post_id, 'easyl_price', $price_value );
 
-            // Expert - integer value (ID).
-            $expert_value = isset($_POST['easyservices_expert']) ? intval($_POST['easyservices_expert']) : '';
-            update_post_meta( $post_id, 'easyservices_expert', $expert_value );
+                // Period - text field. Sanitize with sanitize_text_field.
+                $period_value = isset( $_POST['easyl_period'] ) ? sanitize_text_field( wp_unslash( $_POST['easyl_period'] ) ) : '';
+                update_post_meta( $post_id, 'easyl_period', $period_value );
+
+                // Type - text field (select). Sanitize.
+                $type_value = isset( $_POST['easyl_type'] ) ? sanitize_text_field( wp_unslash( $_POST['easyl_type'] ) ) : '';
+                update_post_meta( $post_id, 'easyl_type', $type_value );
+
+                // Expert - integer value (ID). Use absint for guaranteed positive integer.
+                $expert_value = isset( $_POST['easyl_expert'] ) ? absint( $_POST['easyl_expert'] ) : '';
+                update_post_meta( $post_id, 'easyl_expert', $expert_value );
+            }
         }
 
-        public function enqueue_admin() {
-            // Enqueue basic media library, if needed for other metaboxes
-            wp_enqueue_media();
+        /**
+         * Enqueue admin styles and scripts
+         *
+         * @param string $hook The current admin page.
+         */
+        public function enqueue_admin( $hook ) {
+            // Placeholder for admin scripts
         }
-
     }
 }

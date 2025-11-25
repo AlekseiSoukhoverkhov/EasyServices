@@ -2,10 +2,6 @@
 /**
  * Template part for displaying the Services filter form.
  *
- * This template is loaded by archive-services.php.
- * It expects variables like $selected_location, $selected_price, etc.
- * to be defined in the global scope by the parent template.
- *
  * @package     EasyServices
  * @subpackage  Templates
  * @since       1.0.0
@@ -13,139 +9,76 @@
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
-// --- CRITICAL FIX: Explicitly declare global variables ---
-// These variables are set and sanitized in archive-services.php and must
-// be explicitly declared global here to be used for retaining form state.
-global $selected_location, $selected_services_types, $selected_price, $selected_type, $selected_expert;
+// Explicitly declare global variables
+// FIX: Updated variable names to match those in archive-services.php (added 'easyl_' prefix)
+global $easyl_selected_location, $easyl_selected_services_types, $easyl_selected_price, $easyl_selected_type, $easyl_selected_expert, $easyServices;
 
 
 // Ensure the EasyServices helper class is available
-$easyServices = null;
-if ( class_exists( 'EasyServices' ) ) {
+if ( ! isset( $easyServices ) && class_exists( 'EasyServices' ) ) {
     $easyServices = new EasyServices();
 }
 ?>
 
 <div class="wrapper filter_form">
-    <form method="post" action="<?php echo esc_url( get_post_type_archive_link( 'services' ) ); ?>">
+    <form method="post" action="<?php echo esc_url( get_post_type_archive_link( 'easyl_services' ) ); ?>">
 
         <?php
-        /**
-         * SECURITY FIX: Added Nonce field.
-         * This is required for verifying the request in archive-services.php
-         * and protecting against CSRF attacks.
-         */
+        // Nonce field for security
         wp_nonce_field( 'easyservices_filter_action', 'easyservices_filter_nonce' );
         ?>
 
-        <select name="easyservices_location">
+        <select name="f_location">
             <option value=""><?php echo esc_html__( 'Select Location', 'easyservices' ); ?></option>
             <?php
-            // Use plugin helper for hierarchical output if available; otherwise, use standard get_terms
             if ( isset( $easyServices ) && method_exists( $easyServices, 'get_terms_hierarchical' ) ) {
-                $easyServices->get_terms_hierarchical( 'location', $selected_location );
-            } else {
-                $terms = get_terms(
-                    array(
-                        'taxonomy'   => 'location',
-                        'hide_empty' => false,
-                        'parent'     => 0,
-                    )
-                );
-
-                if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
-                    foreach ( $terms as $term ) {
-                        // Use selected() with false for string return
-                        echo '<option value="' . esc_attr( $term->term_id ) . '"' . selected( $selected_location, (int) $term->term_id, false ) . '>' . esc_html( $term->name ) . '</option>';
-
-                        $children = get_terms(
-                            array(
-                                'taxonomy'   => 'location',
-                                'hide_empty' => false,
-                                'parent'     => $term->term_id,
-                            )
-                        );
-
-                        if ( ! empty( $children ) && ! is_wp_error( $children ) ) {
-                            foreach ( $children as $child ) {
-                                // Use selected() with false for string return
-                                echo '<option value="' . esc_attr( $child->term_id ) . '"' . selected( $selected_location, (int) $child->term_id, false ) . '>-- ' . esc_html( $child->name ) . '</option>';
-                            }
-                        }
-                    }
-                }
+                // Use the prefixed variable
+                $easyServices->get_terms_hierarchical( 'easyl_location', $easyl_selected_location );
             }
             ?>
         </select>
 
-        <select name="easyservices_services-types">
+        <select name="f_services-types">
             <option value=""><?php echo esc_html__( 'Select Services Type', 'easyservices' ); ?></option>
             <?php
             if ( isset( $easyServices ) && method_exists( $easyServices, 'get_terms_hierarchical' ) ) {
-                $easyServices->get_terms_hierarchical( 'services-types', $selected_services_types );
-            } else {
-                $terms = get_terms(
-                    array(
-                        'taxonomy'   => 'services-types',
-                        'hide_empty' => false,
-                        'parent'     => 0,
-                    )
-                );
-
-                if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
-                    foreach ( $terms as $term ) {
-                        // Use selected() with false for string return
-                        echo '<option value="' . esc_attr( $term->term_id ) . '"' . selected( $selected_services_types, (int) $term->term_id, false ) . '>' . esc_html( $term->name ) . '</option>';
-
-                        $children = get_terms(
-                            array(
-                                'taxonomy'   => 'services-types',
-                                'hide_empty' => false,
-                                'parent'     => $term->term_id,
-                            )
-                        );
-
-                        if ( ! empty( $children ) && ! is_wp_error( $children ) ) {
-                            foreach ( $children as $child ) {
-                                // Use selected() with false for string return
-                                echo '<option value="' . esc_attr( $child->term_id ) . '"' . selected( $selected_services_types, (int) $child->term_id, false ) . '>-- ' . esc_html( $child->name ) . '</option>';
-                            }
-                        }
-                    }
-                }
+                // Use the prefixed variable
+                $easyServices->get_terms_hierarchical( 'easyl_services-types', $easyl_selected_services_types );
             }
             ?>
         </select>
 
         <input
                 type="text"
-                name="easyservices_price"
+                name="easyl_price"
                 placeholder="<?php echo esc_attr__( 'Max Price', 'easyservices' ); ?>"
-                value="<?php echo esc_attr( $selected_price ); ?>"
+                value="<?php echo esc_attr( $easyl_selected_price ); // Use prefixed variable ?>"
         >
 
-        <select name="easyservices_type">
+        <select name="easyl_type">
             <option value=""><?php echo esc_html__( 'Select Type', 'easyservices' ); ?></option>
-            <option value="On Line" <?php selected( $selected_type, 'On Line' ); ?>><?php echo esc_html__( 'On Line', 'easyservices' ); ?></option>
-            <option value="Off Line" <?php selected( $selected_type, 'Off Line' ); ?>><?php echo esc_html__( 'Off Line', 'easyservices' ); ?></option>
-            <option value="Not Available" <?php selected( $selected_type, 'Not Available' ); ?>><?php echo esc_html__( 'Not Available', 'easyservices' ); ?></option>
+            <option value="On Line" <?php selected( $easyl_selected_type, 'On Line' ); ?>><?php echo esc_html__( 'On Line', 'easyservices' ); ?></option>
+            <option value="Off Line" <?php selected( $easyl_selected_type, 'Off Line' ); ?>><?php echo esc_html__( 'Off Line', 'easyservices' ); ?></option>
+            <option value="Not Available" <?php selected( $easyl_selected_type, 'Not Available' ); ?>><?php echo esc_html__( 'Not Available', 'easyservices' ); ?></option>
         </select>
 
-        <select name="easyservices_expert">
+        <select name="easyl_expert">
             <option value=""><?php echo esc_html__( 'Select Expert', 'easyservices' ); ?></option>
             <?php
-            $experts = get_posts(
+            // FIX: Rename $experts to $easyl_filter_experts to comply with naming conventions
+            $easyl_filter_experts = get_posts(
                 array(
-                    'post_type'   => 'experts',
+                    'post_type'   => 'easyl_experts',
                     'numberposts' => -1,
                     'post_status' => 'publish',
                 )
             );
 
-            if ( ! empty( $experts ) ) {
-                foreach ( $experts as $expert ) {
-                    // Use selected() with false for string return
-                    echo '<option value="' . esc_attr( $expert->ID ) . '"' . selected( $selected_expert, (int) $expert->ID, false ) . '>' . esc_html( $expert->post_title ) . '</option>';
+            if ( ! empty( $easyl_filter_experts ) ) {
+                // FIX: Rename $expert to $easyl_filter_expert_post
+                foreach ( $easyl_filter_experts as $easyl_filter_expert_post ) {
+                    // Use prefixed variables
+                    echo '<option value="' . esc_attr( $easyl_filter_expert_post->ID ) . '"' . selected( $easyl_selected_expert, (int) $easyl_filter_expert_post->ID, false ) . '>' . esc_html( $easyl_filter_expert_post->post_title ) . '</option>';
                 }
             }
             ?>

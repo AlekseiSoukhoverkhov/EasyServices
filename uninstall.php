@@ -25,13 +25,15 @@ if ( ! current_user_can( 'activate_plugins' ) ) {
 // --- CLEANUP ACTIONS: DELETE ALL DATA ---
 
 // 3. Delete Custom Post Types data (Service and Expert posts).
-// This loop permanently removes all posts associated with the plugin's CPTs.
-$post_types_to_delete = array( 'service', 'expert' );
+// FIX: Use unique CPT slugs established in class-easyservices-cpt.php ('easyl_services', 'easyl_experts')
+// FIX: Rename variable with prefix to comply with coding standards
+$easyl_post_types_to_delete = array( 'easyl_services', 'easyl_experts' );
 
-foreach ( $post_types_to_delete as $post_type ) {
+foreach ( $easyl_post_types_to_delete as $easyl_post_type ) {
     // Retrieve all post IDs for the current post type.
-    $posts_to_delete = get_posts( array(
-        'post_type'      => $post_type,
+    // FIX: Rename variable with prefix
+    $easyl_posts_to_delete = get_posts( array(
+        'post_type'      => $easyl_post_type,
         'posts_per_page' => -1, // Retrieve all posts
         'fields'         => 'ids', // Optimization: retrieve only IDs
         'post_status'    => 'any', // Include posts in any status (draft, trash, published)
@@ -39,9 +41,9 @@ foreach ( $post_types_to_delete as $post_type ) {
     ) );
 
     // Permanently delete each post.
-    if ( $posts_to_delete ) {
-        foreach ( $posts_to_delete as $post_id ) {
-            wp_delete_post( $post_id, true ); // true = force delete, bypass trash.
+    if ( $easyl_posts_to_delete ) {
+        foreach ( $easyl_posts_to_delete as $easyl_post_id ) {
+            wp_delete_post( $easyl_post_id, true ); // true = force delete, bypass trash.
         }
     }
 }
